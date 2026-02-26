@@ -1,0 +1,22 @@
+<h3>Add Product</h3>
+<input [(ngModel)]="newProd.productName" placeholder="Name">
+<select [(ngModel)]="newProd.categoryId">
+  <option *ngFor="let c of categories" [value]="c.id">{{c.categoryName}}</option>
+</select>
+<button (click)="submit()">Save</button>
+
+<table border="1" style="width:100%; margin-top: 20px;">
+  <tr>
+    <th>ProductID</th><th>ProductName</th><th>CategoryName</th><th>CategoryID</th>
+  </tr>
+  <tr *ngFor="let p of products">
+    <td>{{p.id}}</td>
+    <td>{{p.productName}}</td>
+    <td>{{p.Category?.categoryName}}</td>
+    <td>{{p.categoryId}}</td>
+  </tr>
+</table>
+
+<button (click)="page=page-1; loadProducts()" [disabled]="page==1">Prev</button>
+<span> Page {{page}} </span>
+<button (click)="page=page+1; loadProducts()" [disabled]="page >= totalPages">Next</button>

@@ -1,0 +1,21 @@
+<h2>Category Master</h2>
+
+<div style="margin-bottom: 20px;">
+  <input [(ngModel)]="newCategoryName" placeholder="Enter Category Name">
+  <button (click)="addCategory()">Add Category</button>
+</div>
+
+<table border="1" style="width:50%">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Category Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let cat of categories">
+      <td>{{ cat.id }}</td>
+      <td>{{ cat.categoryName }}</td>
+    </tr>
+  </tbody>
+</table>
